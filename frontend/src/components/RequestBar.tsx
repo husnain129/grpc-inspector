@@ -149,7 +149,7 @@ export function RequestBar({ tab }: { tab: Tab }) {
             <Square className="fill-current" />{streaming ? 'Cancel stream' : 'Cancel'}
           </Button>
         ) : (
-          <Tip content="Send  ⇧↵ or ⌘↵">
+          <Tip content={`Send  ⇧↵ or ${MOD}↵`}>
             <Button size="lg" className="w-[132px]" onClick={() => send(tab.id)} disabled={!tab.method}>
             {sendLabel}
             </Button>

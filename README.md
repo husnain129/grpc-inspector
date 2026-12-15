@@ -8,15 +8,23 @@ A desktop app (Go + Wails + React) for calling gRPC services from their `.proto`
 
 ## Download
 
-Get the latest macOS build (Apple Silicon and Intel) from
-[Releases](https://github.com/husnain129/grpc-inspector/releases/latest). Unzip it, move
-`gRPC Inspector.app` to Applications, then run once:
+Get the latest build from [Releases](https://github.com/husnain129/grpc-inspector/releases/latest).
+
+**macOS** (Apple Silicon and Intel): unzip, move `gRPC Inspector.app` to Applications, then run once:
 
 ```sh
 xattr -dr com.apple.quarantine "/Applications/gRPC Inspector.app"
 ```
 
 The app is not notarized by Apple yet, so macOS blocks it on first open without that step.
+
+**Linux** (x86_64 and ARM64): needs GTK 3 and WebKitGTK 4.1, which Ubuntu 22.04+ and Debian 12+ provide.
+
+```sh
+sudo apt install libgtk-3-0 libwebkit2gtk-4.1-0
+tar -xzf gRPC-Inspector-*-linux-amd64.tar.gz
+./gRPC-Inspector-*-linux-amd64/install.sh   # adds it to your app menu
+```
 
 ## Features
 
@@ -45,7 +53,7 @@ The app is not notarized by Apple yet, so macOS blocks it on first open without 
 
 ```sh
 wails dev                      # development, with hot reload
-wails build                    # build/bin/gRPC Inspector.app
+wails build                    # build/bin/gRPC Inspector.app (on Linux add: -tags webkit2_41)
 go run ./cmd/demo-server       # sample server on localhost:50051, with reflection
 ./scripts/install.sh           # build for Apple Silicon + Intel and install in /Applications
 ```
@@ -80,7 +88,7 @@ build/icon/appicon.svg  icon source; build/appicon.png is rendered from it
 
 ## Releasing
 
-Push a version tag and GitHub Actions builds, signs and publishes the app:
+Push a version tag and GitHub Actions builds the macOS and Linux apps and publishes them:
 
 ```sh
 git tag v1.0.1 && git push origin v1.0.1

@@ -12,6 +12,7 @@ import (
 	"github.com/wailsapp/wails/v2"
 	"github.com/wailsapp/wails/v2/pkg/options"
 	"github.com/wailsapp/wails/v2/pkg/options/assetserver"
+	"github.com/wailsapp/wails/v2/pkg/options/linux"
 	"github.com/wailsapp/wails/v2/pkg/options/mac"
 	wruntime "github.com/wailsapp/wails/v2/pkg/runtime"
 
@@ -21,7 +22,7 @@ import (
 const (
 	appName    = "gRPC Inspector"
 	appID      = "dev.husnain.grpc-inspector"
-	appVersion = "1.0.0"
+	appVersion = "1.1.0"
 )
 
 //go:embed all:frontend/dist
@@ -94,6 +95,10 @@ func main() {
 		},
 		DragAndDrop: &options.DragAndDrop{EnableFileDrop: true},
 		Bind:        []interface{}{app},
+		Linux: &linux.Options{
+			Icon:        icon,
+			ProgramName: "grpc-inspector",
+		},
 		Mac: &mac.Options{
 			TitleBar: mac.TitleBarHiddenInset(),
 			About: &mac.AboutInfo{

@@ -12,7 +12,7 @@
   "info": {
     "companyName": "Muhammad Husnain",
     "productName": "gRPC Inspector",
-    "productVersion": "1.0.0",
+    "productVersion": "1.1.0",
     "comments": "Inspect and call gRPC services",
     "copyright": "Copyright \u00a9 2026 Muhammad Husnain"
   }

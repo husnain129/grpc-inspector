@@ -8,7 +8,7 @@ import {
 import { useStore } from '@/lib/store';
 import { api, errorMessage } from '@/lib/api';
 import type { Collection, HistoryEntry, MethodKind, Source, SourceStatus } from '@/lib/types';
-import { cn, codeTone, formatDuration, methodParts, MOD, shortName, timeAgo } from '@/lib/utils';
+import { cn, codeTone, formatDuration, isMac, methodParts, MOD, shortName, timeAgo } from '@/lib/utils';
 import { EmptyState, KindBadge, Segmented, Tip } from './ui/misc';
 import { Menu, MenuContent, MenuItem, MenuLabel, MenuSeparator, MenuTrigger } from './ui/menu';
 import { Button } from './ui/button';
@@ -34,8 +34,8 @@ export function Sidebar() {
 
   return (
     <div className="flex h-full flex-col bg-[var(--color-sidebar)]">
-      {/* Title bar: leaves room for the macOS window buttons and drags the window. */}
-      <div className="drag flex h-[52px] shrink-0 items-center gap-2 border-b border-[var(--color-sidebar-border)] pl-[88px] pr-2">
+      {/* Title bar: on macOS it leaves room for the window buttons and drags the window. */}
+      <div className={cn('drag flex h-[52px] shrink-0 items-center gap-2 border-b border-[var(--color-sidebar-border)] pr-2', isMac ? 'pl-[88px]' : 'pl-3')}>
         <Logo className="h-[22px] w-[22px] drop-shadow" />
         <span className="flex-1 truncate text-[13px] font-semibold tracking-tight">gRPC Inspector</span>
         <Tip content={<span>Command palette <span className="font-mono">{MOD}K</span></span>}>

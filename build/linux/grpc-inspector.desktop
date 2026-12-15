@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=gRPC Inspector
+Comment=Inspect and call gRPC services
+Exec=grpc-inspector
+Icon=grpc-inspector
+Terminal=false
+Categories=Development;Network;
+StartupWMClass=grpc-inspector
