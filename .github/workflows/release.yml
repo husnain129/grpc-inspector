@@ -76,7 +76,7 @@ jobs:
 
           The app is not notarized by Apple yet, so macOS blocks it on first open without that step.
 
-          Free for personal and non-commercial use under the PolyForm Noncommercial License 1.0.0. Commercial use requires a separate license.
+          Free for personal and non-commercial use under the PolyForm Noncommercial License 1.0.0. For commercial use, email ihusnain129@gmail.com.
           NOTES
           gh release create "$GITHUB_REF_NAME" "$ZIP" "$ZIP.sha256" \
             --title "gRPC Inspector ${GITHUB_REF_NAME#v}" \
