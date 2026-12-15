@@ -98,7 +98,7 @@ Free for personal and non-commercial use under the
 government organizations may also use it freely.
 
 **Commercial use**, such as using it at or for a company, or in a paid product or service,
-requires a separate commercial license. Contact [@husnain129](https://github.com/husnain129)
-to arrange one.
+requires a separate commercial license. Email
+[ihusnain129@gmail.com](mailto:ihusnain129@gmail.com) to arrange one.
 
 © 2026 Muhammad Husnain
