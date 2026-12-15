@@ -1,0 +1,34 @@
+syntax = "proto3";
+
+package demo.echo.v1;
+
+import "google/protobuf/timestamp.proto";
+
+// Echo repeats what it is sent.
+service EchoService {
+  // Say answers once.
+  rpc Say(EchoRequest) returns (EchoRequest);
+  // Chat answers every message.
+  rpc Chat(stream EchoRequest) returns (stream EchoRequest);
+}
+
+enum Mood {
+  MOOD_UNSPECIFIED = 0;
+  MOOD_HAPPY = 1;
+}
+
+// A message to echo.
+message EchoRequest {
+  // The text to repeat.
+  string text = 1;
+  int64 count = 2;
+  Mood mood = 3;
+  repeated string tags = 4;
+  map<string, int32> scores = 5;
+  google.protobuf.Timestamp sent_at = 6;
+  EchoRequest reply_to = 7;
+  oneof target {
+    string user = 8;
+    string group = 9;
+  }
+}

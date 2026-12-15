@@ -1,0 +1,72 @@
+syntax = "proto3";
+
+package demo.inventory.v1;
+
+import "google/protobuf/timestamp.proto";
+import "common.proto";
+
+// Manages products in the demo warehouse.
+service InventoryService {
+  // Returns one product by id.
+  rpc GetProduct(GetProductRequest) returns (Product);
+  // Streams price updates for a product, one per tick.
+  rpc WatchPrices(WatchPricesRequest) returns (stream PriceUpdate);
+  // Accepts a batch of stock adjustments and returns the totals.
+  rpc AdjustStock(stream StockAdjustment) returns (StockSummary);
+  // Echoes every message back, for testing bidirectional streams.
+  rpc Chat(stream ChatMessage) returns (stream ChatMessage);
+}
+
+message GetProductRequest {
+  // The product id, such as "sku-1001". Use "missing" to see a NOT_FOUND error.
+  string id = 1;
+}
+
+enum Category {
+  CATEGORY_UNSPECIFIED = 0;
+  CATEGORY_HARDWARE = 1;
+  CATEGORY_SOFTWARE = 2;
+}
+
+// A product on sale.
+message Product {
+  string id = 1;
+  string name = 2;
+  Category category = 3;
+  common.v1.Money price = 4;
+  int64 stock = 5;
+  repeated string tags = 6;
+  map<string, string> attributes = 7;
+  google.protobuf.Timestamp updated_at = 8;
+}
+
+message WatchPricesRequest {
+  string id = 1;
+  // How many updates to send before closing the stream.
+  int32 count = 2;
+  // Milliseconds between updates.
+  int32 interval_ms = 3;
+}
+
+message PriceUpdate {
+  string id = 1;
+  common.v1.Money price = 2;
+  google.protobuf.Timestamp at = 3;
+}
+
+message StockAdjustment {
+  string id = 1;
+  // Positive adds stock, negative removes it.
+  int64 delta = 2;
+  string reason = 3;
+}
+
+message StockSummary {
+  int32 adjustments = 1;
+  int64 net_change = 2;
+}
+
+message ChatMessage {
+  string user = 1;
+  string text = 2;
+}

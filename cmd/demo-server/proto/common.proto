@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package common.v1;
+
+// An amount of money in a currency.
+message Money {
+  // ISO 4217 code, such as USD.
+  string currency = 1;
+  // Amount in minor units (cents).
+  int64 amount_minor = 2;
+}
