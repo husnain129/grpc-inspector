@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/husnain129/grpc-inspector/actions/workflows/ci.yml/badge.svg)](https://github.com/husnain129/grpc-inspector/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/husnain129/grpc-inspector)](https://github.com/husnain129/grpc-inspector/releases/latest)
-[![License: PolyForm Noncommercial](https://img.shields.io/badge/License-PolyForm%20Noncommercial-orange.svg)](LICENSE)
+[![License: PolyForm Noncommercial](https://img.shields.io/badge/License-PolyForm%20Noncommercial-orange.svg)](LICENSE.md)
 
 A desktop app (Go + Wails + React) for calling gRPC services from their `.proto` files.
 
@@ -94,7 +94,7 @@ security problems privately as described in [SECURITY.md](SECURITY.md).
 ## License
 
 Free for personal and non-commercial use under the
-[PolyForm Noncommercial License 1.0.0](LICENSE). Charities, schools, research and
+[PolyForm Noncommercial License 1.0.0](LICENSE.md). Charities, schools, research and
 government organizations may also use it freely.
 
 **Commercial use**, such as using it at or for a company, or in a paid product or service,

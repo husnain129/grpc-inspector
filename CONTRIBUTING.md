@@ -35,7 +35,7 @@ go test ./...
 
 ## Licensing of contributions
 
-gRPC Inspector is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE). By
+gRPC Inspector is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE.md). By
 submitting a contribution, you agree that it is licensed under those terms, and you grant
 Muhammad Husnain the right to also license your contribution under other terms, including
 commercial licenses. Only submit work that you wrote or have the right to contribute.

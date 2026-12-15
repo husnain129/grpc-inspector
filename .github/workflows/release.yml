@@ -56,7 +56,7 @@ jobs:
           ZIP="gRPC-Inspector-${GITHUB_REF_NAME}-macOS-universal.zip"
           mkdir -p dist
           ditto "build/bin/${APP_NAME}.app" "dist/${APP_NAME}.app"
-          cp LICENSE dist/LICENSE.md
+          cp LICENSE.md dist/LICENSE.md
           ditto -c -k dist "$ZIP"
           shasum -a 256 "$ZIP" > "$ZIP.sha256"
           echo "ZIP=$ZIP" >> "$GITHUB_ENV"
