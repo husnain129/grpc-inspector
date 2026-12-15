@@ -33,4 +33,9 @@ go test ./...
 - Add or update tests for behaviour changes in the Go packages.
 - Include a screenshot for UI changes.
 
-By contributing, you agree that your contributions are licensed under the MIT License.
+## Licensing of contributions
+
+gRPC Inspector is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE). By
+submitting a contribution, you agree that it is licensed under those terms, and you grant
+Muhammad Husnain the right to also license your contribution under other terms, including
+commercial licenses. Only submit work that you wrote or have the right to contribute.

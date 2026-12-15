@@ -54,7 +54,10 @@ jobs:
       - name: Package
         run: |
           ZIP="gRPC-Inspector-${GITHUB_REF_NAME}-macOS-universal.zip"
-          ditto -c -k --keepParent "build/bin/${APP_NAME}.app" "$ZIP"
+          mkdir -p dist
+          ditto "build/bin/${APP_NAME}.app" "dist/${APP_NAME}.app"
+          cp LICENSE dist/LICENSE.md
+          ditto -c -k dist "$ZIP"
           shasum -a 256 "$ZIP" > "$ZIP.sha256"
           echo "ZIP=$ZIP" >> "$GITHUB_ENV"
 
@@ -72,6 +75,8 @@ jobs:
           ```
 
           The app is not notarized by Apple yet, so macOS blocks it on first open without that step.
+
+          Free for personal and non-commercial use under the PolyForm Noncommercial License 1.0.0. Commercial use requires a separate license.
           NOTES
           gh release create "$GITHUB_REF_NAME" "$ZIP" "$ZIP.sha256" \
             --title "gRPC Inspector ${GITHUB_REF_NAME#v}" \
