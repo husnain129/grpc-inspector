@@ -1,6 +1,22 @@
 # gRPC Inspector
 
+[![CI](https://github.com/husnain129/grpc-inspector/actions/workflows/ci.yml/badge.svg)](https://github.com/husnain129/grpc-inspector/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/husnain129/grpc-inspector)](https://github.com/husnain129/grpc-inspector/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 A desktop app (Go + Wails + React) for calling gRPC services from their `.proto` files.
+
+## Download
+
+Get the latest macOS build (Apple Silicon and Intel) from
+[Releases](https://github.com/husnain129/grpc-inspector/releases/latest). Unzip it, move
+`gRPC Inspector.app` to Applications, then run once:
+
+```sh
+xattr -dr com.apple.quarantine "/Applications/gRPC Inspector.app"
+```
+
+The app is not notarized by Apple yet, so macOS blocks it on first open without that step.
 
 ## Features
 
@@ -46,8 +62,8 @@ Data (sources, servers, environments, collections, history) is kept in
 ## Test
 
 ```sh
+cd frontend && npm ci && npm run build && cd ..   # Go embeds frontend/dist
 go test ./...
-cd frontend && npm run typecheck
 ```
 
 ## Layout
@@ -61,3 +77,20 @@ internal/store          JSON state on disk
 frontend/src            React UI (Tailwind, Radix, Monaco, zustand)
 build/icon/appicon.svg  icon source; build/appicon.png is rendered from it
 ```
+
+## Releasing
+
+Push a version tag and GitHub Actions builds, signs and publishes the app:
+
+```sh
+git tag v1.0.1 && git push origin v1.0.1
+```
+
+## Contributing
+
+Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md), and report
+security problems privately as described in [SECURITY.md](SECURITY.md).
+
+## License
+
+[MIT](LICENSE) © 2026 Muhammad Husnain
