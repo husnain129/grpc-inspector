@@ -26,6 +26,10 @@ tar -xzf gRPC-Inspector-*-linux-amd64.tar.gz
 ./gRPC-Inspector-*-linux-amd64/install.sh   # adds it to your app menu
 ```
 
+**Windows** 10/11 (x64 and ARM64): run `gRPC-Inspector-*-windows-setup.exe`, or unzip a portable
+build and run `gRPC Inspector.exe`. The app is not code-signed yet, so SmartScreen may warn on first
+run: choose **More info → Run anyway**.
+
 ## Features
 
 - **Proto sources**
@@ -88,7 +92,7 @@ build/icon/appicon.svg  icon source; build/appicon.png is rendered from it
 
 ## Releasing
 
-Push a version tag and GitHub Actions builds the macOS and Linux apps and publishes them:
+Push a version tag and GitHub Actions builds the macOS, Linux and Windows apps and publishes them:
 
 ```sh
 git tag v1.0.1 && git push origin v1.0.1

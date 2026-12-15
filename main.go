@@ -22,7 +22,7 @@ import (
 const (
 	appName    = "gRPC Inspector"
 	appID      = "dev.husnain.grpc-inspector"
-	appVersion = "1.1.0"
+	appVersion = "1.2.0"
 )
 
 //go:embed all:frontend/dist

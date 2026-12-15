@@ -1,6 +1,6 @@
 name: Release
 
-# Push a tag such as v1.0.1 to build macOS and Linux apps and publish them as a GitHub release.
+# Push a tag such as v1.0.1 to build macOS, Linux and Windows apps and publish them as a GitHub release.
 on:
   push:
     tags: ['v*']
@@ -112,8 +112,58 @@ jobs:
           name: linux-${{ matrix.arch }}
           path: out/*
 
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Install Wails CLI and NSIS
+        run: |
+          go install github.com/wailsapp/wails/v2/cmd/wails@${WAILS_VERSION}
+          command -v makensis || choco install nsis -y --no-progress
+          echo "C:/Program Files (x86)/NSIS" >> "$GITHUB_PATH"
+
+      - name: Build
+        run: |
+          jq --arg v "${GITHUB_REF_NAME#v}" '.info.productVersion = $v' wails.json > wails.tmp && mv wails.tmp wails.json
+          wails build -clean -platform windows/amd64,windows/arm64 -nsis -trimpath
+          ls -la build/bin
+
+      - name: Package
+        run: |
+          mkdir -p out
+          V="${GITHUB_REF_NAME}"
+          installer="$(ls build/bin/*installer*.exe | head -1)"
+          cp "$installer" "out/gRPC-Inspector-${V}-windows-setup.exe"
+          for arch in amd64 arm64; do
+            DIR="gRPC-Inspector-${V}-windows-${arch}-portable"
+            mkdir -p "$DIR"
+            cp "build/bin/grpc-inspector-${arch}.exe" "$DIR/gRPC Inspector.exe"
+            cp LICENSE.md "$DIR/"
+            7z a -tzip "out/$DIR.zip" "$DIR" >/dev/null
+          done
+          ls -la out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: out/*
+
   publish:
-    needs: [macos, linux]
+    needs: [macos, linux, windows]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
@@ -141,6 +191,10 @@ jobs:
           tar -xzf gRPC-Inspector-*-linux-amd64.tar.gz
           ./gRPC-Inspector-*-linux-amd64/install.sh
           ```
+
+          ### Windows 10/11 (x64 and ARM64)
+          Run `gRPC-Inspector-*-windows-setup.exe`, or unzip a portable build and run `gRPC Inspector.exe`.
+          The app is not code-signed yet, so Windows SmartScreen may warn on first run: choose **More info → Run anyway**.
 
           Free for personal and non-commercial use under the PolyForm Noncommercial License 1.0.0. For commercial use, email ihusnain129@gmail.com.
           NOTES
